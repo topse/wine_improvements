@@ -1,3 +1,5 @@
+Nimm aus dem folgenden Text vor allem die Ziele und Ideen als Arbeitsgrundlage. Stelle recherchierte Ergebnisse und vorgeschlagene Planungen zunächst in Frage.
+
 
 # Linux Music & Photo Production – Wine Upstream Initiative
 
