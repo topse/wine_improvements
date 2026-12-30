@@ -1,3 +1,69 @@
+# wine_improvements
+
+Ziel: Wine durch **qualifizierte Bugreports** zu kleinen Verbesserungen verhelfen, ausgehend von den Lücken, die Cubase und DxO PhotoLab betreffen. Ein qualifizierter Bugreport belegt einen einzelnen Fehler mit einem eigenen Reproduktionslauf auf unverändertem aktuellem Wine.
+
+Der Eigentümer (Tobias) reicht jeden Report selbst über sein Bugzilla-Konto ein. Du lieferst Anleitung, Logauswertung und Entwürfe; alles, was dieses Repo an Wine weitergibt, ist Text. Begründung und verworfene Alternativen: `docs/adr/0001-beitrag-nur-ueber-bugreports.md`.
+
+## Stand (2026-12-30)
+
+Die Bestandsaufnahme ist abgeschlossen, das Ziel entschieden. Noch kein Reproduktionslauf hat stattgefunden: Wine ist auf diesem Rechner nicht installiert, und jede Aussage über PhotoLab oder Cubase unter Wine stammt bisher aus fremden Repos, nicht von diesem System.
+
+Nächster Schritt ist der erste Reproduktionslauf mit DxO PhotoLab.
+
+## Wenn Tobias das PhotoLab-Setup bereitstellt
+
+Erkennbar an Sätzen wie „Hier ist das Setup von DxO, lass uns den Test machen".
+
+1. Lies `docs/bugreports/dxo-reproduktionslauf.md` und `docs/bugreports/kandidaten.md` vollständig.
+2. Arbeite die Checkliste Schritt für Schritt mit Tobias ab. Er führt Installer und Programm aus; du gibst je einen Schritt vor, wertest das Log aus und bestimmst den nächsten.
+3. Gehe **schälend** vor: unverändertes Wine starten, den ersten Blocker mit Log sichern, dann genau einen Workaround zuschalten, um den nächsten Blocker zu erreichen. Jeder Blocker ist ein Report-Kandidat; notiere zu jedem, welche Workarounds aktiv waren.
+4. Halte nach jedem Blocker den Befund in `docs/bugreports/kandidaten.md` fest (Status, Wine-Version, Logzeile).
+5. Fertig ist der Lauf, wenn jeder Kandidat der Liste den Status „reproduziert", „nicht reproduzierbar" oder „nicht erreicht, weil …" trägt.
+
+Danach folgen die Report-Entwürfe nach `docs/bugreports/ablauf.md`, je eine Datei pro Report unter `docs/bugreports/entwuerfe/`.
+
+## Regeln für Reports
+
+Der vollständige Ablauf steht in `docs/bugreports/ablauf.md`. Was immer gilt:
+
+- **Unverändertes Wine**: aktuelle Entwicklungsversion aus dem WineHQ-Paketrepository (`winehq-devel`), frisches eigenes `WINEPREFIX` nur für diese Läufe, getrennt von vstenv, dxo-linux und DxO-PhotoLab-Wine. Das Präfix bleibt frei von Microsoft-DLLs: Wine Mono statt `winetricks dotnet48`.
+- **Knapp**: Symptom, Anwendung mit Version, Schritte, eigenes Konsolenlog, Wine-Version. Wine-Entwickler lesen lange KI-Analysen als Zeitverschwendung (`docs/bestandsaufnahme/06-ki-in-bugreports.md`).
+- **Nur Text**: Schritte und Messergebnisse in Worten. Testprogramme dürfen hier KI-geschrieben entstehen und bleiben im Repo.
+- **Verhaltensreports als Tabelle**: Funktionsprototyp aus der öffentlichen Microsoft-Dokumentation, darunter eine Tabelle mit je einer Zeile pro Aufruf: Eingabewerte und Vorbedingungen, Ergebnis unter Windows, Ergebnis unter Wine (Rückgabewert, Ausgabeparameter, `GetLastError`). Dazu Windows-Version mit Build-Nummer und Wine-Version. Fragt ein Wine-Entwickler nach dem Quelltext, bekommt er ihn mit dem Hinweis auf die KI-Herkunft.
+- **Offenlegung**: ein Satz zur KI-Unterstützung in jedem Report.
+- **Clean Room**: Erkenntnisse stammen aus Wines Quelltext, aus Logs und aus dem beobachteten Verhalten von Windows. Disassemblierter Microsoft-Code, ReactOS-Quelltext und `+relay` mit nativen Microsoft-DLLs sind als Quelle ausgeschlossen; das gilt auch für die Ghidra-Werkzeuge dieser Umgebung.
+- **Lizenzmechanismen** der Programme bleiben unangetastet.
+- **Logs liegen außerhalb des Repos** (es ist öffentlich); vor dem Anhängen an einen Report auf Benutzernamen, Pfade und Lizenzdaten prüfen.
+
+## Reihenfolge und Haltepunkt
+
+1. DxO-Lücken zuerst; niemand sonst meldet sie.
+2. Dann einige Wochen die Reaktion der Wine-Entwickler abwarten. Erst danach entscheidet Tobias, ob weitere Reports folgen.
+3. Lücken aus vstenv erst nach einer Dubletten-Prüfung: Der vstenv-Autor meldet offenbar selbst bei WineHQ.
+
+## Zielsystem
+
+- Dieses Notebook ist das Linux-Testsystem: Ubuntu 26.10, KDE auf Wayland, Intel Core i5-1135G7 mit Iris-Xe-Grafik, 15 GB RAM. Ohne dedizierte GPU ist GPU-beschleunigtes DeepPRIME hier kein sinnvoller Testgegenstand.
+- Ubuntus eigenes Wine-Paket ist 10.0 und für Reports zu alt.
+- Windows-Referenzmessungen laufen auf einem separaten Windows-Rechner von Tobias. Eine Linux-VM dort taugt für reine API-Tests; Programmläufe brauchen die Grafikpfade dieses Notebooks.
+- Lizenzen: Cubase bis Version 15 (16 folgt), DxO PhotoLab in aktueller Version.
+- Die Allen & Heath SQ-5 und der Betrieb von Cubase sind geparkt: `docs/hintergrund.md`.
+
+## Wo was steht
+
+- `docs/bugreports/ablauf.md`: bevor du einen Report entwirfst oder einen Reproduktionslauf planst.
+- `docs/bugreports/kandidaten.md`: die priorisierte Liste mit Status; einzige Stelle für den Stand je Kandidat.
+- `docs/bugreports/dxo-reproduktionslauf.md`: Checkliste für den PhotoLab-Lauf.
+- `docs/bestandsaufnahme/`: die geprüften Fakten vom 2026-12-30 (vstenv-Patches, DxO-Projekte, Steinberg und Audio, Wine-Regeln, Bugzilla). Lies den passenden Bericht, bevor du etwas über Wine, vstenv oder die DxO-Projekte behauptest; `README.md` dort ist das Inhaltsverzeichnis.
+- `docs/hintergrund.md`: Ursprungsidee, warum sie verworfen wurde, und geparkte Themen.
+
+## Arbeitsweise
+
+- Sprache: Deutsch, in Dateien und im Gespräch.
+- Subagenten: Opus für Entscheidungen und Planung, Sonnet für Umsetzung und Recherche; bei Reviews nach eigenem Ermessen.
+- Git: solange das Projekt in der Konzeptionsphase ist, direkt auf `main`. Ein Commit schließt den Push ein.
+- Die Bestandsaufnahme ist eine Momentaufnahme (Wine 12.0-rc3, vstenv `c216a936`). Prüfe Versionsstände neu, bevor ein Report darauf baut.
+
 ## Agent skills
 
 ### Issue tracker
