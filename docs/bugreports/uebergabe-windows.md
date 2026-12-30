@@ -2,7 +2,11 @@
 
 Für den Agenten auf Tobias' Windows-Rechner. Auslöser sind Sätze wie „Mach den Test zu Ende" oder „Mach deinen Teil des Tests". Erledige dann den offenen Auftrag unten von Anfang bis Ende.
 
-## Offener Auftrag: L2, `mscms` `Wcs*` (angelegt 2026-12-30)
+**Zurzeit ist kein Auftrag offen.** Der folgende ist abgeschlossen und bleibt als Vorlage stehen.
+
+## Erledigt am 2026-12-31: L2, `mscms` `Wcs*` (angelegt 2026-12-30)
+
+**Ergebnis:** Lauf A liegt in `testprogramme/l2-mscms-wcs/ergebnis-windows-a.md`. Lauf B entfiel, weil Lauf A beide Zustände enthält (systemweit Profil, auf Benutzerebene keins). Eingereicht als [Bug 61158](https://bugs.winehq.org/show_bug.cgi?id=61158) (L2a) und [Bug 61159](https://bugs.winehq.org/show_bug.cgi?id=61159) (L2b). Zwei Hinweise für den nächsten Lauf: In der Shell des Agenten braucht `cmd` den Aufruf `.\l2-wcs.exe`, und der Lauf dauert rund 10 Minuten.
 
 ### Was schon feststeht
 

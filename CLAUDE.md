@@ -4,11 +4,11 @@ Ziel: Wine durch **qualifizierte Bugreports** zu kleinen Verbesserungen verhelfe
 
 Der Eigentümer (Tobias) reicht jeden Report selbst über sein Bugzilla-Konto ein. Du lieferst Anleitung, Logauswertung und Entwürfe; alles, was dieses Repo an Wine weitergibt, ist Text. Begründung und verworfene Alternativen: `docs/adr/0001-beitrag-nur-ueber-bugreports.md`.
 
-## Stand (2026-12-30)
+## Stand (2026-12-31)
 
 Die Bestandsaufnahme ist abgeschlossen, das Ziel entschieden. `winehq-devel` 12.0-rc3 ist auf diesem Rechner installiert. L4 ist mit einem Testprogramm reproduziert und als Bug 61157 eingereicht. Ein PhotoLab- oder Cubase-Lauf hat noch nicht stattgefunden: Jede Aussage über PhotoLab oder Cubase unter Wine stammt bisher aus fremden Repos, nicht von diesem System.
 
-L2 ist unter Wine gemessen; **als Nächstes** folgt die Windows-Messung auf Tobias' Windows-Rechner (`docs/bugreports/uebergabe-windows.md`), danach das Testprogramm für L1. Tobias hat am 2026-12-30 entschieden, die Lücken zuerst anwendungsunabhängig zu belegen: PhotoLab braucht laut den Fremd-Repos .NET 4.8 und die VC++-Laufzeit von Microsoft und kommt in der Standardkonfiguration vermutlich nicht bis zu den späten Lücken. Der PhotoLab-Lauf bleibt möglich, ist aber nicht mehr der erste Schritt.
+L2 ist unter Wine und Windows gemessen und als Bugs 61158 und 61159 eingereicht. **Als Nächstes** folgt das Testprogramm für L1. Tobias hat am 2026-12-30 entschieden, die Lücken zuerst anwendungsunabhängig zu belegen: PhotoLab braucht laut den Fremd-Repos .NET 4.8 und die VC++-Laufzeit von Microsoft und kommt in der Standardkonfiguration vermutlich nicht bis zu den späten Lücken. Der PhotoLab-Lauf bleibt möglich, ist aber nicht mehr der erste Schritt.
 
 ## Testprogramme je Kandidat
 
@@ -44,6 +44,7 @@ Der vollständige Ablauf steht in `docs/bugreports/ablauf.md`. Was immer gilt:
 - **Knapp**: Symptom, Anwendung mit Version, Schritte, eigenes Konsolenlog, Wine-Version. Wine-Entwickler lesen lange KI-Analysen als Zeitverschwendung (`docs/bestandsaufnahme/06-ki-in-bugreports.md`).
 - **Nur Text**: Schritte und Messergebnisse in Worten. Testprogramme dürfen hier KI-geschrieben entstehen und bleiben im Repo.
 - **Verhaltensreports als Tabelle**: Funktionsprototyp aus der öffentlichen Microsoft-Dokumentation, darunter eine Tabelle mit je einer Zeile pro Aufruf: Eingabewerte und Vorbedingungen, Ergebnis unter Windows, Ergebnis unter Wine (Rückgabewert, Ausgabeparameter, `GetLastError`). Dazu Windows-Version mit Build-Nummer und Wine-Version. Fragt ein Wine-Entwickler nach dem Quelltext, bekommt er ihn mit dem Hinweis auf die KI-Herkunft.
+- **Kein Markdown in Bugzilla**: Es zeigt nur reinen Text in Festbreitenschrift. Tabellen mit Leerzeichen ausrichten, höchstens 79 Zeichen je Zeile; Vorlage in `docs/bugreports/ablauf.md`.
 - **Offenlegung**: ein Satz zur KI-Unterstützung in jedem Report.
 - **Clean Room**: Erkenntnisse stammen aus Wines Quelltext, aus Logs und aus dem beobachteten Verhalten von Windows. Disassemblierter Microsoft-Code, ReactOS-Quelltext und `+relay` mit nativen Microsoft-DLLs sind als Quelle ausgeschlossen; das gilt auch für die Ghidra-Werkzeuge dieser Umgebung.
 - **Lizenzmechanismen** der Programme bleiben unangetastet.
@@ -69,7 +70,7 @@ Der vollständige Ablauf steht in `docs/bugreports/ablauf.md`. Was immer gilt:
 - `docs/bugreports/ablauf.md`: bevor du einen Report entwirfst oder einen Reproduktionslauf planst.
 - `docs/bugreports/kandidaten.md`: die priorisierte Liste mit Status; einzige Stelle für den Stand je Kandidat.
 - `docs/bugreports/dxo-reproduktionslauf.md`: Checkliste für den PhotoLab-Lauf.
-- `docs/bugreports/uebergabe-windows.md`: offener Auftrag für den Agenten auf dem Windows-Rechner.
+- `docs/bugreports/uebergabe-windows.md`: Aufträge für den Agenten auf dem Windows-Rechner (zurzeit keiner offen).
 - `testprogramme/`: KI-geschriebene Testprogramme, je Kandidat ein Ordner mit eigener `README.md`.
 - `docs/bestandsaufnahme/`: die geprüften Fakten vom 2026-12-30 (vstenv-Patches, DxO-Projekte, Steinberg und Audio, Wine-Regeln, Bugzilla). Lies den passenden Bericht, bevor du etwas über Wine, vstenv oder die DxO-Projekte behauptest; `README.md` dort ist das Inhaltsverzeichnis.
 - `docs/hintergrund.md`: Ursprungsidee, warum sie verworfen wurde, und geparkte Themen.

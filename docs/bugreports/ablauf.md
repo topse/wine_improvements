@@ -59,12 +59,12 @@ Windows reference: <not needed | prototype and table, Windows version with build
 Note: This report was drafted with the help of an AI assistant; the reproduction and logs are from my own runs.
 ```
 
-Tabelle für eine Windows-Referenz:
+Tabelle für eine Windows-Referenz. Bugzilla kennt kein Markdown und zeigt Festbreitenschrift: Spalten mit Leerzeichen ausrichten, höchstens 79 Zeichen je Zeile, Abkürzungen in einer Legende davor erklären (Beispiel: `entwuerfe/l2a-default-color-profile.md`):
 
 ```text
 <prototype from the Microsoft documentation>
 
-| Call (inputs, preconditions) | Windows <version, build> | Wine <version> |
-|---|---|---|
-| <...> | <return value, out parameters, GetLastError> | <...> |
+Call (inputs) | Windows <version, build>  | Wine <version>
+--------------+---------------------------+---------------
+<...>         | <return value, out, GLE>  | <...>
 ```
