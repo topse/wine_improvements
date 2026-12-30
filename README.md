@@ -20,6 +20,8 @@ Alles ist auf Deutsch; die Reports selbst werden bei WineHQ eingereicht (Bugzill
 | `docs/bugreports/ablauf.md` | Der wiederholbare Ablauf für einen qualifizierten Bugreport |
 | `docs/bugreports/kandidaten.md` | Priorisierte Liste der ersten Reports |
 | `docs/bugreports/dxo-reproduktionslauf.md` | Checkliste für den ersten Reproduktionslauf mit DxO PhotoLab |
+| `docs/bugreports/uebergabe-windows.md` | Offener Messauftrag für den Windows-Rechner |
+| `testprogramme/` | Kleine Testprogramme, die je eine Lücke ohne die Anwendung belegen; KI-geschrieben, nicht Teil der Reports |
 | `docs/agents/`, `docs/adr/`, `CLAUDE.md` | Arbeitsanweisungen für Coding-Agenten und Entscheidungen |
 
 Stand: 2026-12-30. Die Befunde sind eine Momentaufnahme (Wine 12.0-rc3).

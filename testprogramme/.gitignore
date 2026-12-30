@@ -1,0 +1,3 @@
+*.exe
+# Ausnahme: dasselbe Binary laeuft auch auf dem Windows-Rechner, dort ist evtl. kein Compiler installiert.
+!l2-mscms-wcs/l2-wcs.exe

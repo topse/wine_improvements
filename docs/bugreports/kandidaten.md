@@ -1,8 +1,10 @@
 # Kandidaten für die ersten Bugreports
 
-Stand: 2026-12-30. Quellen: `docs/bestandsaufnahme/02-dxo-analyse.md` (`02`) und `05-bugzilla-suche-dxo.md` (`05`). Alle Kandidaten haben den Status **Reproduktion ausstehend**: Keine der Lücken wurde bisher in einem eigenen PhotoLab-Lauf beobachtet (`05`, „Nicht geprüft"). Die Master-Prüfung in `02` bezieht sich auf Wine master mit `VERSION` „12.0-rc3" (abgerufen 2026-12-30, `02` Kopf und §9). Wine-Quelltext-Fundstellen sind Zeilenangaben dieses Abrufs und können sich verschieben.
+Stand: 2026-12-30. Quellen: `docs/bestandsaufnahme/02-dxo-analyse.md` (`02`) und `05-bugzilla-suche-dxo.md` (`05`). L4 ist seit 2026-12-30 mit einem Testprogramm **reproduziert** und als Bug 61157 eingereicht, L2 unter Wine reproduziert (Windows-Messung offen), alle übrigen Kandidaten haben den Status **Reproduktion ausstehend**. Keine der Lücken wurde bisher in einem eigenen PhotoLab-Lauf beobachtet (`05`, „Nicht geprüft"). Die Master-Prüfung in `02` bezieht sich auf Wine master mit `VERSION` „12.0-rc3" (abgerufen 2026-12-30, `02` Kopf und §9). Wine-Quelltext-Fundstellen sind Zeilenangaben dieses Abrufs und können sich verschieben.
 
 Die Reihenfolge folgt der Kosten-Nutzen-Reihenfolge in `02` §8 (L4, L1, L2, L3, L5). Der Ablauf steht in `docs/bugreports/ablauf.md`, der Lauf in `docs/bugreports/dxo-reproduktionslauf.md`.
+
+Belegweg (Entscheidung vom 2026-12-30): Die Kandidaten werden zuerst anwendungsunabhängig mit je einem Testprogramm unter `testprogramme/` belegt, in der Reihenfolge L4, L2, L1, dann L5 und L3. Ein eigener PhotoLab-Lauf ist dafür keine Voraussetzung mehr. Solange er fehlt, nennt ein Report PhotoLab nur als Angabe der Fremd-Repos.
 
 Zur Einordnung: Bis zum Stable-Release 12.0 sind laut `04` §2 nur Regressionen und Bugfixes realistisch; neue Funktionen und Stubs haben eher danach Aussicht (Heuristik). Das beeinflusst den Zeitpunkt, nicht die Reihenfolge.
 
@@ -12,12 +14,12 @@ Zur Einordnung: Bis zum Stable-Release 12.0 sind laut `04` §2 nur Regressionen 
 |---|---|
 | Lücke | Der Export fehlt; `UnregisterApplicationRecoveryCallback(void)` (Vista+, Rückgabe `HRESULT`) soll den Callback zurücksetzen und `S_OK` liefern (`02` §4.6, §5 L4). |
 | Fundstelle in Wine master | `dlls/kernel32/kernel32.spec:1594`: `# @ stub UnregisterApplicationRecoveryCallback` (auskommentiert); in `dlls/kernelbase/kernelbase.spec` kein Eintrag. Zum Vergleich existieren `RegisterApplicationRecoveryCallback` (Zeile 1288) und `UnregisterApplicationRestart` (1595) (`02` §4.6). |
-| Bugzilla-Stand | Kein eigener Eintrag. Bug 60082 (UNCONFIRMED, 2026-07-28, Adobe Elements 2023) nennt den fehlenden Export als ersten Blocker, ist aber unter `mshtml` einsortiert und behandelt danach andere Fehler. Bug 43817 (CLOSED FIXED) behob das Gegenstück `RegisterApplicationRecoveryCallback` wegen PhotoLab 2 (`05`). |
+| Bugzilla-Stand | Eigener Eintrag seit 2026-12-30: Bug 61157. Davor gab es keinen. Bug 60082 (UNCONFIRMED, 2026-07-28, Adobe Elements 2023) nennt den fehlenden Export als ersten Blocker, ist aber unter `mshtml` einsortiert und behandelt danach andere Fehler. Bug 43817 (CLOSED FIXED) behob das Gegenstück `RegisterApplicationRecoveryCallback` wegen PhotoLab 2 (`05`). |
 | Erwartetes Symptom in PhotoLab | Absturz beim Beenden, weil `Microsoft.WindowsAPICodePack` per P/Invoke den fehlenden Export aufruft (nur Behauptung von `rschr/DxO-PhotoLab-Wine`, README Zeile 172, nicht auf diesem System gesehen; `02` §4.6). Das andere Repo beschreibt einen Hang beim Beenden; ob es dasselbe Symptom ist, ist offen (`02` §4.6, L11). |
-| Beleg im Log | Kanal und Logzeile offen. `02` nennt nur „Absturz"; die genaue Fehlermeldung (z. B. fehlender Einsprung beim P/Invoke) ist nicht belegt. |
+| Beleg im Log | Ohne Zusatzkanal: `wine: Unimplemented function KERNEL32.dll.UnregisterApplicationRecoveryCallback called at address ...`. Das gilt für ein Programm, das die Funktion importiert; welche Meldung PhotoLab per P/Invoke auslöst, ist offen. |
 | Windows-Referenz | Voraussichtlich nein (Funktion fehlt ganz, Soll `S_OK` laut `02` §5). Offen, ob zusätzlich der Rückgabewert bei nie registriertem Callback geprüft werden soll. |
-| Zusatz | Anwendungsunabhängig prüfbar (`02` §5 L4), z. B. mit einem eigenen kleinen Testprogramm, das den Export auflöst. Das Testprogramm wird nicht eingereicht. Auch andere .NET-Programme können betroffen sein (`02` §4.6). |
-| Status | Reproduktion ausstehend |
+| Zusatz | Anwendungsunabhängig prüfbar (`02` §5 L4): Testprogramme in `testprogramme/l4-unregister-recovery-callback/` (Ergebnis siehe Status). Das Testprogramm wird nicht eingereicht. Auch andere .NET-Programme können betroffen sein (`02` §4.6). |
+| Status | **Reproduziert** am 2026-12-30 mit Testprogramm unter `winehq-devel` 12.0-rc3 (Ubuntu 26.10, frisches Präfix ohne Overrides, ohne Wine Mono): `GetProcAddress` liefert NULL mit `GetLastError` 127, der direkte Aufruf bricht das Programm ab. In PhotoLab nicht geprüft. Bugzilla am selben Tag erneut durchsucht: weiterhin nur die Erwähnung in 60082. **Eingereicht** am 2026-12-30 als [Bug 61157](https://bugs.winehq.org/show_bug.cgi?id=61157); Text: `entwuerfe/l4-unregister-recovery-callback.md`. |
 
 ## 2. L1: `RandomAccessStreamReference::CreateFromStream` gibt `E_NOTIMPL`
 
@@ -40,10 +42,10 @@ Zur Einordnung: Bis zum Stable-Release 12.0 sind laut `04` §2 nur Regressionen 
 | Fundstelle in Wine master | `dlls/mscms/profile.c:1451-1456` (`WcsGetUsePerUserProfiles`), `1471-1478` (`WcsGetDefaultColorProfile`), `1483-1490` (`...Size`): jeweils `FIXME`, `SetLastError(ERROR_CALL_NOT_IMPLEMENTED)`, `return FALSE`. In `mscms.spec` Zeilen 94-97 exportiert (`02` §4.2). |
 | Bugzilla-Stand | Kein offener Eintrag. Bugs 48541 und 45861 (beide CLOSED FIXED) wurden geschlossen, als die Stubs hinzukamen; dass die Stubs fehlschlagen, ist nirgends gemeldet (`05`). |
 | Erwartetes Symptom in PhotoLab | Bei jedem Start der Dialog „ICC profile is invalid" (Behauptung von `dxo-linux`, `02` §3 Nr. 2; `rschr/DxO-PhotoLab-Wine` erwähnt ihn bei `--system-wine`, README Zeile 29; nicht auf diesem System gesehen). |
-| Beleg im Log | `FIXME`-Zeilen aus `profile.c`; Kanalname offen. |
+| Beleg im Log | `fixme:mscms:WcsGetDefaultColorProfile ...` (Kanal `mscms`, ohne Zusatzkanal sichtbar), entsprechend für die beiden anderen. |
 | Windows-Referenz | Ja, sinnvoll: `02` §4.2 und §9 halten einen Widerspruch fest (`dxo-linux` liefert den vollen Pfad, `rschr/DxO-PhotoLab-Wine` nur den Dateinamen), und das Ausgabeformat ist aus den Repos nicht ableitbar. Für den ersten Report über das reine Fehlschlagen nicht nötig. |
 | Zusatz | Anwendungsunabhängig prüfbar, aber mit Windows-Referenzlauf (`02` §5 L2). |
-| Status | Reproduktion ausstehend |
+| Status | **Unter Wine reproduziert** am 2026-12-30 mit `testprogramme/l2-mscms-wcs/` unter `winehq-devel` 12.0-rc3: Alle drei Funktionen liefern in jedem Aufruf `FALSE`, `GetLastError` 120, Ausgabeparameter unverändert. Windows-Messung steht aus: `uebergabe-windows.md`. In PhotoLab nicht geprüft. Bugzilla am selben Tag erneut durchsucht: kein offener Eintrag. |
 
 ## 4. L5: `concrt140` `_Concurrent_queue_iterator_base_v4`
 

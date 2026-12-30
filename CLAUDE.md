@@ -6,9 +6,23 @@ Der Eigentümer (Tobias) reicht jeden Report selbst über sein Bugzilla-Konto ei
 
 ## Stand (2026-12-30)
 
-Die Bestandsaufnahme ist abgeschlossen, das Ziel entschieden. Noch kein Reproduktionslauf hat stattgefunden: Wine ist auf diesem Rechner nicht installiert, und jede Aussage über PhotoLab oder Cubase unter Wine stammt bisher aus fremden Repos, nicht von diesem System.
+Die Bestandsaufnahme ist abgeschlossen, das Ziel entschieden. `winehq-devel` 12.0-rc3 ist auf diesem Rechner installiert. L4 ist mit einem Testprogramm reproduziert und als Bug 61157 eingereicht. Ein PhotoLab- oder Cubase-Lauf hat noch nicht stattgefunden: Jede Aussage über PhotoLab oder Cubase unter Wine stammt bisher aus fremden Repos, nicht von diesem System.
 
-Nächster Schritt ist der erste Reproduktionslauf mit DxO PhotoLab.
+L2 ist unter Wine gemessen; **als Nächstes** folgt die Windows-Messung auf Tobias' Windows-Rechner (`docs/bugreports/uebergabe-windows.md`), danach das Testprogramm für L1. Tobias hat am 2026-12-30 entschieden, die Lücken zuerst anwendungsunabhängig zu belegen: PhotoLab braucht laut den Fremd-Repos .NET 4.8 und die VC++-Laufzeit von Microsoft und kommt in der Standardkonfiguration vermutlich nicht bis zu den späten Lücken. Der PhotoLab-Lauf bleibt möglich, ist aber nicht mehr der erste Schritt.
+
+## Testprogramme je Kandidat
+
+1. Je Kandidat ein Ordner unter `testprogramme/` mit einem kleinen Windows-Programm, das nur die betroffene Funktion aufruft und Rückgabewert, Ausgabeparameter und `GetLastError` ausgibt. Gebaut wird hier mit `x86_64-w64-mingw32-gcc`.
+2. Du führst es unter `winehq-devel` in einem frischen Präfix ohne Overrides aus, Logs nach `~/wine-repro-logs/`; zeigt es den Fehler nicht, ist die Behauptung der Fremd-Repos überholt und der Kandidat entfällt.
+3. Ist das Soll unklar, führt Tobias dasselbe Programm auf dem Windows-Rechner aus.
+4. Befund in `docs/bugreports/kandidaten.md` festhalten, dann der Entwurf nach `docs/bugreports/ablauf.md`.
+5. Der Report nennt PhotoLab nur als Angabe der Fremd-Repos, nicht als eigene Beobachtung, solange kein eigener PhotoLab-Lauf die Lücke erreicht hat.
+
+Reihenfolge: L4, L2, L1; L5 (braucht voraussichtlich MSVC) und L3 (Kommentar zu Bug 58192, braucht Windows-Messung) danach.
+
+## Wenn du auf dem Windows-Rechner läufst
+
+Erkennbar am Betriebssystem und an Sätzen wie „Mach den Test zu Ende" oder „Mach deinen Teil des Tests". Lies `docs/bugreports/uebergabe-windows.md` vollständig und erledige den dort offenen Auftrag bis einschließlich Report-Entwurf, Einreichung mit Tobias und Push.
 
 ## Wenn Tobias das PhotoLab-Setup bereitstellt
 
@@ -45,6 +59,7 @@ Der vollständige Ablauf steht in `docs/bugreports/ablauf.md`. Was immer gilt:
 
 - Dieses Notebook ist das Linux-Testsystem: Ubuntu 26.10, KDE auf Wayland, Intel Core i5-1135G7 mit Iris-Xe-Grafik, 15 GB RAM. Ohne dedizierte GPU ist GPU-beschleunigtes DeepPRIME hier kein sinnvoller Testgegenstand.
 - Ubuntus eigenes Wine-Paket ist 10.0 und für Reports zu alt.
+- Das WineHQ-Paketrepository führt Ubuntu 26.10 (`stonking`) nur für `amd64`; `winehq-devel` stand dort am 2026-12-30 bei 12.0-rc3.
 - Windows-Referenzmessungen laufen auf einem separaten Windows-Rechner von Tobias. Eine Linux-VM dort taugt für reine API-Tests; Programmläufe brauchen die Grafikpfade dieses Notebooks.
 - Lizenzen: Cubase bis Version 15 (16 folgt), DxO PhotoLab in aktueller Version.
 - Die Allen & Heath SQ-5 und der Betrieb von Cubase sind geparkt: `docs/hintergrund.md`.
@@ -54,6 +69,8 @@ Der vollständige Ablauf steht in `docs/bugreports/ablauf.md`. Was immer gilt:
 - `docs/bugreports/ablauf.md`: bevor du einen Report entwirfst oder einen Reproduktionslauf planst.
 - `docs/bugreports/kandidaten.md`: die priorisierte Liste mit Status; einzige Stelle für den Stand je Kandidat.
 - `docs/bugreports/dxo-reproduktionslauf.md`: Checkliste für den PhotoLab-Lauf.
+- `docs/bugreports/uebergabe-windows.md`: offener Auftrag für den Agenten auf dem Windows-Rechner.
+- `testprogramme/`: KI-geschriebene Testprogramme, je Kandidat ein Ordner mit eigener `README.md`.
 - `docs/bestandsaufnahme/`: die geprüften Fakten vom 2026-12-30 (vstenv-Patches, DxO-Projekte, Steinberg und Audio, Wine-Regeln, Bugzilla). Lies den passenden Bericht, bevor du etwas über Wine, vstenv oder die DxO-Projekte behauptest; `README.md` dort ist das Inhaltsverzeichnis.
 - `docs/hintergrund.md`: Ursprungsidee, warum sie verworfen wurde, und geparkte Themen.
 
