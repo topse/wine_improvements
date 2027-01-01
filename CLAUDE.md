@@ -12,7 +12,7 @@ Der Eigentümer (Tobias) reicht jeden Report selbst über sein Bugzilla-Konto ei
 
 Die Bestandsaufnahme ist abgeschlossen, das Ziel entschieden. `winehq-devel` 12.0-rc3 ist auf diesem Rechner installiert. L4 ist mit einem Testprogramm reproduziert und als Bug 61157 eingereicht. Ein PhotoLab- oder Cubase-Lauf hat noch nicht stattgefunden: Jede Aussage über PhotoLab oder Cubase unter Wine stammt bisher aus fremden Repos, nicht von diesem System.
 
-L2 ist unter Wine und Windows gemessen und als Bugs 61158 und 61159 eingereicht. L1 bekommt keinen Report, weil Wine-Merge-Request 12966 die Lücke bereits schließt. L5 ist reproduziert und als Bug 61172 eingereicht. **Danach** folgt L3. Tobias hat am 2026-12-30 entschieden, die Lücken zuerst anwendungsunabhängig zu belegen: PhotoLab braucht laut den Fremd-Repos .NET 4.8 und die VC++-Laufzeit von Microsoft und kommt in der Standardkonfiguration vermutlich nicht bis zu den späten Lücken. Der PhotoLab-Lauf bleibt möglich, ist aber nicht mehr der erste Schritt.
+L2 ist unter Wine und Windows gemessen und als Bugs 61158 und 61159 eingereicht. L1 bekommt keinen Report, weil Wine-Merge-Request 12966 die Lücke bereits schließt. L5 ist reproduziert und als Bug 61172 eingereicht. L3 ist zurückgestellt, weil Wine selbst daran arbeitet. Damit ist die erste Runde abgeschlossen; es gilt der Haltepunkt (Reaktionen abwarten). Tobias hat am 2026-12-30 entschieden, die Lücken zuerst anwendungsunabhängig zu belegen: PhotoLab braucht laut den Fremd-Repos .NET 4.8 und die VC++-Laufzeit von Microsoft und kommt in der Standardkonfiguration vermutlich nicht bis zu den späten Lücken. Der PhotoLab-Lauf bleibt möglich, ist aber nicht mehr der erste Schritt.
 
 ## Testprogramme je Kandidat
 
@@ -24,7 +24,7 @@ L2 ist unter Wine und Windows gemessen und als Bugs 61158 und 61159 eingereicht.
 
 Vor jedem neuen Testprogramm Bugzilla **und** die Merge Requests durchsuchen (`docs/bugreports/ablauf.md`, Schritt 1).
 
-Offen: L3 (Kommentar zu Bug 58192, braucht Windows-Messung).
+Zurückgestellt: L3 (Bug 58192). Erst Ende Februar 2027 oder bei Bewegung im Bug wieder prüfen, bis dahin nicht kommentieren; Bedingungen in `docs/bugreports/kandidaten.md`, Kandidat 5.
 
 ## Wenn du auf dem Windows-Rechner läufst
 
