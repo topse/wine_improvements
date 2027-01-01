@@ -9,6 +9,22 @@ Stand: 2026-12-30. Der Ablauf gilt für jeden Report aus diesem Repo. Er stützt
 - Kein eigener Code für Wine, kein Patch im Anhang, kein Link auf KI-geschriebenen Code (`04` §1, `06` Folgerung 5).
 - Die Aufnahme ist unterschiedlich: Der Projektleiter hält solche Reports für nützlich, einzelne Kernentwickler lehnen KI-Inhalte ab und reagieren auf lange KI-Analysen gereizt (`06` §2, §3). Deshalb: knapp und belegt.
 
+## Pflicht vor jedem Report: die Regeln von WineHQ
+
+Das Bugzilla-Formular nennt unter „When reporting a bug" fünf Punkte. Jeder wird **vor dem Ausfüllen des Formulars** für genau diesen Report geprüft; Ergebnis und Abweichungen bekommt Tobias genannt, bevor er abschickt. Die Seiten neu lesen, wenn der Stand hier (2027-01-01) älter als einige Wochen ist.
+
+- [ ] **Schreibregeln** gelesen und eingehalten: https://gitlab.winehq.org/wine/wine/-/wikis/Bugs und https://bugs.winehq.org/page.cgi?id=bug-writing.html
+  - Titel nennt Symptom und, falls ein Programm betroffen war, dessen Name und Version; Richtwert 60 Zeichen.
+  - **Keine Logzeile und kein Backtrace im Text, auch keine einzelne.** Das Formular verlangt es ausdrücklich („Please do not PASTE logs and back traces (create an attachment below, instead)"), und Tobias wurde dafür schon einmal scharf kritisiert. Im Text das Ergebnis in eigenen Worten beschreiben, die vollständige Terminalausgabe als `text/plain` **anhängen**.
+  - Tatsache und Vermutung trennen: Was nicht selbst getestet ist, steht ausdrücklich als ungetestet da.
+  - Download-Link zum betroffenen Programm, wenn es einen gibt; Severity höchstens `normal`.
+- [ ] **Häufigste Bugs** durchgesehen: https://bugs.winehq.org/duplicates.cgi
+- [ ] **Bekannte Probleme** durchgesehen: https://gitlab.winehq.org/wine/wine/-/wikis/Known-Issues
+- [ ] **Dubletten** gesucht (Schritt 1). In der AppDB (https://appdb.winehq.org) sucht Tobias selbst, weil sie für automatische Abrufe gesperrt ist.
+- [ ] **Regressionstest** nur, wenn die Funktion in einer früheren Wine-Version ging: https://gitlab.winehq.org/wine/wine/-/wikis/Regression-Testing. Bei nie umgesetzten Funktionen entfällt er.
+
+Nach dem Einreichen erwartet WineHQ, dass der Melder den Fehler alle 3 bis 6 Monate mit einer neueren Wine-Version prüft und das Ergebnis kommentiert.
+
 ## Schritte
 
 1. **Bugzilla vorab durchsuchen.** Mit der REST-Suche, z. B. `https://bugs.winehq.org/rest/bug?quicksearch=ALL <Begriff>`, nach Funktionsnamen und Klassennamen (so wurde in `05` gesucht). Treffer lesen, bevor etwas geschrieben wird. Gibt es einen passenden offenen Eintrag, wird dort ein Kommentar mit Belegen ergänzt statt neu gemeldet (Beispiel `dxcore`: Bug 58192, `05`). Gibt es nur geschlossene Einträge (`CLOSED FIXED`), prüfen, ob sie dieselbe Funktion betrafen oder nur die Klasse angelegt haben (Beispiel Bug 56106, `05`). Bei Lücken aus vstenv zusätzlich prüfen, ob der vstenv-Autor den Fehler bereits selbst meldet (`01` §5.1, `docs/hintergrund.md`).
@@ -19,7 +35,7 @@ Stand: 2026-12-30. Der Ablauf gilt für jeden Report aus diesem Repo. Er stützt
    - **Keine DLLs von Microsoft im Präfix.** `winetricks dotnet48` und die VC++-Laufzeit installieren Microsoft-DLLs; ein Lauf damit ist keine Standardkonfiguration mehr. Zuerst mit dem zu Wine gehörenden Wine Mono testen.
    - Wine-Version, Distribution und Datum festhalten.
 3. **Ein Fehler pro Report.** Mehrere Symptome werden getrennt gemeldet. Der Fall Bug 60397 zeigt, dass ein zusammengefasster Report abgewiesen und erst nach Aufteilung in Einzelfehler und mit Windows-Messungen angenommen wurde (`06` §4).
-4. **Knapp schreiben.** Der Report enthält nur: Symptom, Anwendung mit Version, Schritte zur Reproduktion, eigenes Konsolenlog (relevanter Auszug, Anhang bei Bedarf), Wine-Version, Distribution (`06` Folgerung 2). Keine langen Ursachenanalysen: Sie werden als „verbose" und fehleranfällig gelesen („This one is valid but really didn't need to be more than a single sentence", Zeb Figura, Bug 60316 Kommentar 5; „better to just report the bug symptoms and reproduction instructions", Bug 60820 Kommentar 1; beide `06` §3). Eine Lösungsrichtung höchstens in einem Satz, und nur wenn sie belegt ist.
+4. **Knapp schreiben.** Der Report enthält nur: Symptom, Anwendung mit Version, Schritte zur Reproduktion, eigenes Konsolenlog (vollständig und nur als Anhang), Wine-Version, Distribution (`06` Folgerung 2). Keine langen Ursachenanalysen: Sie werden als „verbose" und fehleranfällig gelesen („This one is valid but really didn't need to be more than a single sentence", Zeb Figura, Bug 60316 Kommentar 5; „better to just report the bug symptoms and reproduction instructions", Bug 60820 Kommentar 1; beide `06` §3). Eine Lösungsrichtung höchstens in einem Satz, und nur wenn sie belegt ist.
 5. **Eigenes Log, aus eigenem Lauf.** Nicht aus den Fremd-Repos übernehmen. Vor dem Anhängen auf private Daten prüfen (siehe `docs/bugreports/dxo-reproduktionslauf.md`, Abschnitt Logs).
 6. **Windows-Referenzmessung nur, wenn das Soll-Verhalten unklar ist.** Fehlt eine Funktion ganz oder gibt sie `E_NOTIMPL` zurück, ist das Soll meist klar und eine Messung nicht nötig. Unklar ist es z. B. bei Rückgabewerten, Formaten oder Content-Types (in `02` §4.1 und §4.2 für `RandomAccessStreamReference` und `Wcs*` ausdrücklich so vermerkt). Dann misst der Eigentümer auf seinem Windows-Rechner; ein Testprogramm darf KI-geschrieben sein, wird aber weder eingereicht noch verlinkt. Der Report nennt den Funktionsprototyp aus der öffentlichen Microsoft-Dokumentation und darunter eine Tabelle mit einer Zeile je Aufruf: Eingabewerte und Vorbedingungen (etwa Puffergröße oder ein vorher gesetzter Fehlercode), Ergebnis unter Windows, Ergebnis unter Wine (Rückgabewert, Ausgabeparameter, `GetLastError`). Dazu die Windows-Version mit Build-Nummer und ein Satz, dass die Werte mit einem kleinen Testprogramm ermittelt wurden. Fragt ein Wine-Entwickler nach dem Quelltext, bekommt er ihn mit dem Hinweis auf die KI-Herkunft. Der Fall Bug 60397 zeigt, dass Windows-Messungen überzeugen (`06` §4, Folgerung 4). Eine Linux-VM auf dem Windows-Rechner dient nur für reine API-Tests.
 7. **Clean-Room-Grenzen einhalten** (`04` §1, Wiki „Clean Room Guidelines"):

@@ -1,6 +1,6 @@
 # Kandidaten für die ersten Bugreports
 
-Stand: 2027-01-01. Quellen: `docs/bestandsaufnahme/02-dxo-analyse.md` (`02`) und `05-bugzilla-suche-dxo.md` (`05`). L4 ist seit 2026-12-30 mit einem Testprogramm **reproduziert** und als Bug 61157 eingereicht, L2 unter Wine reproduziert und unter Windows gemessen und am 2026-12-31 als Bugs 61158 und 61159 eingereicht, L1 entfällt (wird in Wine bereits bearbeitet), L5 und L3 haben den Status **Reproduktion ausstehend**. Keine der Lücken wurde bisher in einem eigenen PhotoLab-Lauf beobachtet (`05`, „Nicht geprüft"). Die Master-Prüfung in `02` bezieht sich auf Wine master mit `VERSION` „12.0-rc3" (abgerufen 2026-12-30, `02` Kopf und §9). Wine-Quelltext-Fundstellen sind Zeilenangaben dieses Abrufs und können sich verschieben.
+Stand: 2027-01-01. Quellen: `docs/bestandsaufnahme/02-dxo-analyse.md` (`02`) und `05-bugzilla-suche-dxo.md` (`05`). L4 ist seit 2026-12-30 mit einem Testprogramm **reproduziert** und als Bug 61157 eingereicht, L2 unter Wine reproduziert und unter Windows gemessen und am 2026-12-31 als Bugs 61158 und 61159 eingereicht, L1 entfällt (wird in Wine bereits bearbeitet), L5 am 2027-01-01 reproduziert und als Bug 61172 eingereicht, L3 hat den Status **Reproduktion ausstehend**. Keine der Lücken wurde bisher in einem eigenen PhotoLab-Lauf beobachtet (`05`, „Nicht geprüft"). Die Master-Prüfung in `02` bezieht sich auf Wine master mit `VERSION` „12.0-rc3" (abgerufen 2026-12-30, `02` Kopf und §9). Wine-Quelltext-Fundstellen sind Zeilenangaben dieses Abrufs und können sich verschieben.
 
 Die Reihenfolge folgt der Kosten-Nutzen-Reihenfolge in `02` §8 (L4, L1, L2, L3, L5). Der Ablauf steht in `docs/bugreports/ablauf.md`, der Lauf in `docs/bugreports/dxo-reproduktionslauf.md`.
 
@@ -51,15 +51,15 @@ Zur Einordnung: Bis zum Stable-Release 12.0 sind laut `04` §2 nur Regressionen 
 
 | Feld | Inhalt |
 |---|---|
-| Lücke | `Concurrency::details::_Concurrent_queue_iterator_base_v4` (und die zugehörige Concurrent-Queue-Klasse) ist in `concrt140` nicht implementiert. Ob `_Concurrent_queue_base_v4` selbst implementiert ist, ist nicht geprüft (`02` §4.8). |
+| Lücke | `Concurrency::details::_Concurrent_queue_iterator_base_v4` (und die zugehörige Concurrent-Queue-Klasse) ist in `concrt140` nicht implementiert. `_Concurrent_queue_base_v4` selbst ist implementiert (Wines `dlls/msvcp90/details.c`, geprüft 2027-01-01). |
 | Fundstelle in Wine master | `dlls/concrt140/concrt140.spec:21-23` (arm/i386/win64) und 246-247: `@ stub`. Die Spec enthält insgesamt 245 `@ stub`-Einträge (`02` §4.8). |
 | Bugzilla-Stand | Kein Eintrag (Suche nach dem Namen und nach `Concurrent_queue_iterator`) (`05`). |
 | Erwartetes Symptom in PhotoLab | Bilder bleiben auf „Loading, please wait..." (Behauptung von `rschr/DxO-PhotoLab-Wine`, `install-dxo-photolab.sh` Zeilen 267-269, die deshalb `concrt140` auf `native,builtin` setzt; nicht auf diesem System gesehen; `02` §3 Nr. 10). |
-| Beleg im Log | Offen. `02` nennt keine Logzeile. Zu klären ist, ob Wine den Aufruf eines `@ stub`-Exports loggt. |
-| Windows-Referenz | Voraussichtlich nein (fehlendes Symbol); offen. |
+| Beleg im Log | Ohne Zusatzkanal: `wine: Unimplemented function concrt140.dll.??0_Concurrent_queue_iterator_base_v4@... called at address ...`. Wine protokolliert den Aufruf eines `@ stub`-Exports also immer. |
+| Windows-Referenz | Nicht nötig (Funktionen fehlen ganz). |
 | Zusatz | Aufwand für Wine laut `02` §8 größer („eher nicht für Einsteiger"); als Report trotzdem sinnvoll, weil nur die Lücke gemeldet wird. Anwendungsunabhängig prüfbar (C++-Test, `02` §5 L5). Der Override `native,builtin` nutzt eine Microsoft-DLL und ist deshalb für den Report kein zulässiger Workaround (siehe `ablauf.md`). |
 | Merge Requests | Stand 2027-01-01: keiner zur Concurrent Queue gefunden (Suche nach `concrt`, `concurrent_queue`). |
-| Status | Reproduktion ausstehend |
+| Status | **Reproduziert** am 2027-01-01 mit `testprogramme/l5-concrt-queue-iterator/` unter `winehq-devel` 12.0-rc3: Konstruktor, Destruktor, `_Advance` und `_Assign` brechen das Programm ab; die Queue selbst (Anlegen, `_Internal_empty`, `_Internal_size`) funktioniert. MSVC war nicht nötig. Nicht geprüft: PhotoLab selbst und ein mit MSVC gebautes Programm mit `concurrent_queue`. Am 2027-01-01 von Tobias eingereicht als [Bug 61172](https://bugs.winehq.org/show_bug.cgi?id=61172), Entwurf: `entwuerfe/l5-concurrent-queue-iterator.md`. |
 
 ## 5. L3: `dxcore`-Stubs, Ergänzung zu Bug 58192
 

@@ -4,11 +4,15 @@ Ziel: Wine durch **qualifizierte Bugreports** zu kleinen Verbesserungen verhelfe
 
 Der Eigentümer (Tobias) reicht jeden Report selbst über sein Bugzilla-Konto ein. Du lieferst Anleitung, Logauswertung und Entwürfe; alles, was dieses Repo an Wine weitergibt, ist Text. Begründung und verworfene Alternativen: `docs/adr/0001-beitrag-nur-ueber-bugreports.md`.
 
+> **PFLICHT VOR JEDEM BUGREPORT:** Erst die Checkliste „Pflicht vor jedem Report: die Regeln von WineHQ" in `docs/bugreports/ablauf.md` Punkt für Punkt abarbeiten (Schreibregeln, häufigste Bugs, bekannte Probleme, Dubletten, Regressionstest bei Regressionen), dann das Bugzilla-Formular ausfüllen. Nenne Tobias Ergebnis und Abweichungen, bevor er abschickt.
+
+> **STOPP – NIEMALS LOG-INHALT IN DIE DESCRIPTION ODER IN EINEN KOMMENTAR.** Keine Logzeile, keine Wine-Meldung (`wine: …`, `fixme:`, `err:`), kein Backtrace, auch keine einzelne Zeile und kein Ausschnitt. Das Ergebnis steht im Text in eigenen Worten, die vollständige Terminalausgabe kommt als Anhang (`text/plain`). Bugzilla verlangt das direkt am Eingabefeld, und Tobias wurde für eingefügte Logzeilen schon heftig angefahren. Prüfe Entwurf und ausgefülltes Formular darauf, bevor Tobias abschickt.
+
 ## Stand (2027-01-01)
 
 Die Bestandsaufnahme ist abgeschlossen, das Ziel entschieden. `winehq-devel` 12.0-rc3 ist auf diesem Rechner installiert. L4 ist mit einem Testprogramm reproduziert und als Bug 61157 eingereicht. Ein PhotoLab- oder Cubase-Lauf hat noch nicht stattgefunden: Jede Aussage über PhotoLab oder Cubase unter Wine stammt bisher aus fremden Repos, nicht von diesem System.
 
-L2 ist unter Wine und Windows gemessen und als Bugs 61158 und 61159 eingereicht. L1 bekommt keinen Report, weil Wine-Merge-Request 12966 die Lücke bereits schließt. **Als Nächstes** folgt L5. Tobias hat am 2026-12-30 entschieden, die Lücken zuerst anwendungsunabhängig zu belegen: PhotoLab braucht laut den Fremd-Repos .NET 4.8 und die VC++-Laufzeit von Microsoft und kommt in der Standardkonfiguration vermutlich nicht bis zu den späten Lücken. Der PhotoLab-Lauf bleibt möglich, ist aber nicht mehr der erste Schritt.
+L2 ist unter Wine und Windows gemessen und als Bugs 61158 und 61159 eingereicht. L1 bekommt keinen Report, weil Wine-Merge-Request 12966 die Lücke bereits schließt. L5 ist reproduziert und als Bug 61172 eingereicht. **Danach** folgt L3. Tobias hat am 2026-12-30 entschieden, die Lücken zuerst anwendungsunabhängig zu belegen: PhotoLab braucht laut den Fremd-Repos .NET 4.8 und die VC++-Laufzeit von Microsoft und kommt in der Standardkonfiguration vermutlich nicht bis zu den späten Lücken. Der PhotoLab-Lauf bleibt möglich, ist aber nicht mehr der erste Schritt.
 
 ## Testprogramme je Kandidat
 
@@ -20,7 +24,7 @@ L2 ist unter Wine und Windows gemessen und als Bugs 61158 und 61159 eingereicht.
 
 Vor jedem neuen Testprogramm Bugzilla **und** die Merge Requests durchsuchen (`docs/bugreports/ablauf.md`, Schritt 1).
 
-Offen: L5 (braucht voraussichtlich MSVC), danach L3 (Kommentar zu Bug 58192, braucht Windows-Messung).
+Offen: L3 (Kommentar zu Bug 58192, braucht Windows-Messung).
 
 ## Wenn du auf dem Windows-Rechner läufst
 
