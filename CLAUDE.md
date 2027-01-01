@@ -8,6 +8,15 @@ Der Eigentümer (Tobias) reicht jeden Report selbst über sein Bugzilla-Konto ei
 
 > **STOPP – NIEMALS LOG-INHALT IN DIE DESCRIPTION ODER IN EINEN KOMMENTAR.** Keine Logzeile, keine Wine-Meldung (`wine: …`, `fixme:`, `err:`), kein Backtrace, auch keine einzelne Zeile und kein Ausschnitt. Das Ergebnis steht im Text in eigenen Worten, die vollständige Terminalausgabe kommt als Anhang (`text/plain`). Bugzilla verlangt das direkt am Eingabefeld, und Tobias wurde für eingefügte Logzeilen schon heftig angefahren. Prüfe Entwurf und ausgefülltes Formular darauf, bevor Tobias abschickt.
 
+## Wiedervorlage: ab 2027-01-29 die Tickets prüfen
+
+Kommt ab dem **2027-01-29** ein Prompt in diesem Repo, egal zu welchem Thema, dann prüfe zuerst die Tickets und berichte Tobias kurz das Ergebnis. Vorher nur, wenn Tobias danach fragt.
+
+1. **Bug 58192 (L3)** samt Merge Requests 12199 und 11433: Was hat sich seit dem 2027-01-01 getan, und was fehlt noch? Bedingungen für einen Kommentar: `docs/bugreports/kandidaten.md`, Kandidat 5.
+2. **Unsere Reports 61157, 61158, 61159 und 61172**: neue Kommentare, Statuswechsel, Rückfragen?
+3. Nur lesen: `https://bugs.winehq.org/rest/bug/<Nummer>` und `/comment` mit `curl` (Python-urllib bekommt 403). Nicht kommentieren und nicht nachfragen, wann etwas behoben wird. Auf eine Rückfrage eine Antwort entwerfen, die Tobias selbst abschickt.
+4. Danach Befund in `docs/bugreports/kandidaten.md` eintragen und hier das nächste Prüfdatum setzen oder den Abschnitt entfernen.
+
 ## Stand (2027-01-01)
 
 Die Bestandsaufnahme ist abgeschlossen, das Ziel entschieden. `winehq-devel` 12.0-rc3 ist auf diesem Rechner installiert. L4 ist mit einem Testprogramm reproduziert und als Bug 61157 eingereicht. Ein PhotoLab- oder Cubase-Lauf hat noch nicht stattgefunden: Jede Aussage über PhotoLab oder Cubase unter Wine stammt bisher aus fremden Repos, nicht von diesem System.
@@ -24,7 +33,7 @@ L2 ist unter Wine und Windows gemessen und als Bugs 61158 und 61159 eingereicht.
 
 Vor jedem neuen Testprogramm Bugzilla **und** die Merge Requests durchsuchen (`docs/bugreports/ablauf.md`, Schritt 1).
 
-Zurückgestellt: L3 (Bug 58192). Erst Ende Februar 2027 oder bei Bewegung im Bug wieder prüfen, bis dahin nicht kommentieren; Bedingungen in `docs/bugreports/kandidaten.md`, Kandidat 5.
+Zurückgestellt: L3 (Bug 58192). Ab 2027-01-29 wieder prüfen (Abschnitt „Wiedervorlage"), bis dahin nicht kommentieren; Bedingungen in `docs/bugreports/kandidaten.md`, Kandidat 5.
 
 ## Wenn du auf dem Windows-Rechner läufst
 

@@ -73,7 +73,7 @@ Zur Einordnung: Bis zum Stable-Release 12.0 sind laut `04` §2 nur Regressionen 
 | Windows-Referenz | Ja, voraussichtlich: `02` §5 L3 nennt „Windows-Referenz nötig" für die Semantik der Auskünfte. Für den Kommentar an 58192 genügt zunächst das Log. |
 | Merge Requests | Stand 2027-01-01: [12199](https://gitlab.winehq.org/wine/wine/-/merge_requests/12199) (Nikolay Sivov, offen, zuletzt 2026-10-13) ergänzt `IsIntegrated` und `IsDetachable` mit festen Werten; [11433](https://gitlab.winehq.org/wine/wine/-/merge_requests/11433) (offen, zuletzt 2026-07-31) bereitet weitere Adapter-Auskünfte vor. Gemergt im Juli 2026: drei Speicher-Properties. In keinem gefunden: `IsAttributeSupported`, `IsPropertySupported`, `QueryState`, `SetState`; in master weiter Stubs. |
 | Status | **Zurückgestellt** am 2027-01-01, kein Kommentar zu 58192 und kein Testprogramm. Grund: Die Wine-Entwickler kennen die Lücke und bauen `dxcore` schrittweise aus; 58192 handelt von Mesa Dozen und der letzte Kommentar sagt bereits, dass noch viel fehlt; wir haben keinen eigenen Lauf eines betroffenen Programms. Ein Kommentar brächte nichts Neues. |
-| Wieder prüfen | Frühestens Ende Februar 2027, oder wenn sich in 58192 oder den Merge Requests 12199 und 11433 etwas tut. Nur lesen, nicht nachfragen. Ein Kommentar lohnt erst, wenn nach diesen Änderungen noch etwas fehlt **und** ein eigener Lauf zeigt, dass ein Programm daran scheitert. |
+| Wieder prüfen | Ab 2027-01-29 (vier Wochen, Entscheidung von Tobias): 58192 und die Merge Requests 12199 und 11433. Nur lesen, nicht nachfragen. Ein Kommentar lohnt erst, wenn nach diesen Änderungen noch etwas fehlt **und** ein eigener Lauf zeigt, dass ein Programm daran scheitert. |
 
 ## Später: Lücken aus vstenv
 
