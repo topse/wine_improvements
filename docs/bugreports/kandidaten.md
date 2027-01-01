@@ -1,10 +1,10 @@
 # Kandidaten für die ersten Bugreports
 
-Stand: 2026-12-31. Quellen: `docs/bestandsaufnahme/02-dxo-analyse.md` (`02`) und `05-bugzilla-suche-dxo.md` (`05`). L4 ist seit 2026-12-30 mit einem Testprogramm **reproduziert** und als Bug 61157 eingereicht, L2 unter Wine reproduziert und unter Windows gemessen und am 2026-12-31 als Bugs 61158 und 61159 eingereicht, alle übrigen Kandidaten haben den Status **Reproduktion ausstehend**. Keine der Lücken wurde bisher in einem eigenen PhotoLab-Lauf beobachtet (`05`, „Nicht geprüft"). Die Master-Prüfung in `02` bezieht sich auf Wine master mit `VERSION` „12.0-rc3" (abgerufen 2026-12-30, `02` Kopf und §9). Wine-Quelltext-Fundstellen sind Zeilenangaben dieses Abrufs und können sich verschieben.
+Stand: 2027-01-01. Quellen: `docs/bestandsaufnahme/02-dxo-analyse.md` (`02`) und `05-bugzilla-suche-dxo.md` (`05`). L4 ist seit 2026-12-30 mit einem Testprogramm **reproduziert** und als Bug 61157 eingereicht, L2 unter Wine reproduziert und unter Windows gemessen und am 2026-12-31 als Bugs 61158 und 61159 eingereicht, L1 entfällt (wird in Wine bereits bearbeitet), L5 und L3 haben den Status **Reproduktion ausstehend**. Keine der Lücken wurde bisher in einem eigenen PhotoLab-Lauf beobachtet (`05`, „Nicht geprüft"). Die Master-Prüfung in `02` bezieht sich auf Wine master mit `VERSION` „12.0-rc3" (abgerufen 2026-12-30, `02` Kopf und §9). Wine-Quelltext-Fundstellen sind Zeilenangaben dieses Abrufs und können sich verschieben.
 
 Die Reihenfolge folgt der Kosten-Nutzen-Reihenfolge in `02` §8 (L4, L1, L2, L3, L5). Der Ablauf steht in `docs/bugreports/ablauf.md`, der Lauf in `docs/bugreports/dxo-reproduktionslauf.md`.
 
-Belegweg (Entscheidung vom 2026-12-30): Die Kandidaten werden zuerst anwendungsunabhängig mit je einem Testprogramm unter `testprogramme/` belegt, in der Reihenfolge L4, L2, L1, dann L5 und L3. Ein eigener PhotoLab-Lauf ist dafür keine Voraussetzung mehr. Solange er fehlt, nennt ein Report PhotoLab nur als Angabe der Fremd-Repos.
+Belegweg (Entscheidung vom 2026-12-30): Die Kandidaten werden zuerst anwendungsunabhängig mit je einem Testprogramm unter `testprogramme/` belegt, in der Reihenfolge L4, L2, L5, L3; L1 entfällt. Ein eigener PhotoLab-Lauf ist dafür keine Voraussetzung mehr. Solange er fehlt, nennt ein Report PhotoLab nur als Angabe der Fremd-Repos.
 
 Zur Einordnung: Bis zum Stable-Release 12.0 sind laut `04` §2 nur Regressionen und Bugfixes realistisch; neue Funktionen und Stubs haben eher danach Aussicht (Heuristik). Das beeinflusst den Zeitpunkt, nicht die Reihenfolge.
 
@@ -27,12 +27,12 @@ Zur Einordnung: Bis zum Stable-Release 12.0 sind laut `04` §2 nur Regressionen 
 |---|---|
 | Lücke | `windows.storage`: `IRandomAccessStreamReferenceStatics::CreateFromStream` und `IRandomAccessStreamReference::OpenReadAsync`. Erwartet: Die Referenz hält den Stream, `OpenReadAsync` liefert asynchron abgeschlossen einen lesbaren Stream ab Position 0 mit `IContentTypeProvider` (`02` §4.1). |
 | Fundstelle in Wine master | `dlls/windows.storage/streams.c:135-143`: `FIXME ... stub!`, `*stream_reference = NULL`, `E_POINTER` bei NULL-Stream, sonst `E_NOTIMPL`. `CreateFromFile` und `CreateFromUri` (Zeilen 121-133) ebenfalls `E_NOTIMPL`. `InMemoryRandomAccessStream` wird aktiv weiterentwickelt (Commits 2026-07-06 bis 2026-07-08) (`02` §4.1). |
-| Bugzilla-Stand | Kein offener Eintrag. Bug 56106 (CLOSED FIXED, Roon) hat nur die Klasse eingeführt (`05`). |
+| Bugzilla-Stand | Bereits gemeldet, aber unter Anwendungsnamen statt Funktionsnamen: [Bug 60026](https://bugs.winehq.org/show_bug.cgi?id=60026) (Camera Raw, KI-Entrauschen) und [Bug 54963](https://bugs.winehq.org/show_bug.cgi?id=54963) (Lightroom), beide UNCONFIRMED. Die Suche nach dem Funktionsnamen findet sie nicht. Bug 56106 (CLOSED FIXED, Roon) hat nur die Klasse eingeführt (`05`). |
 | Erwartetes Symptom in PhotoLab | Jeder DeepPRIME-Render im Originalpfad scheitert mit „HResult error (0x80004001): Not implemented" in `DeepRaw2RGB` (Behauptung von `dxo-linux`, `src/winrt-streamref/streamref.c` Zeilen 4-8; `rschr/DxO-PhotoLab-Wine` bestätigt dieselbe Ursache, README Zeile 165; nicht auf diesem System gesehen; `02` §4.1). `rschr/DxO-PhotoLab-Wine` umgeht es, indem es den WinML-Pfad abschaltet (`UseWindowsMLAccelerationWhenAvailable=False`, `02` §3 Nr. 15). Ob ohne diesen Schalter der Pfad auf unverändertem Wine überhaupt erreicht wird, ist offen. |
 | Beleg im Log | Der HRESULT-Wert `0x80004001` und die FIXME-Zeile aus `streams.c`; Kanalname offen (`02` sagt nur, dass die Funktion ein `FIXME` loggt). |
 | Windows-Referenz | Für das Symptom selbst nicht nötig, für den Content-Type ja: `02` §4.1 und §9 halten fest, dass das Windows-Verhalten (Content-Type für In-Memory-Streams) unverifiziert ist und unabhängig belegt werden sollte. Für den ersten Report reicht die Meldung der Lücke; die Messung ist nur nötig, wenn der Report ein Soll für den Content-Type nennt. |
 | Zusatz | Anwendungsunabhängig prüfbar mit einem WinRT-Test auf `InMemoryRandomAccessStream` (`02` §5 L1). |
-| Status | Reproduktion ausstehend |
+| Status | **Kein Report** (entschieden am 2027-01-01): Die Lücke wird schon bearbeitet. [Merge Request 12966](https://gitlab.winehq.org/wine/wine/-/merge_requests/12966) von Nikolay Sivov (CodeWeavers, offen seit 2026-12-13) implementiert `CreateFromStream`, `OpenReadAsync` und `CloneStream` samt Tests und nennt beide Bugs. Kein eigenes Testprogramm, keine eigene Messung. Nach der Aufnahme in Wine erneut ansehen; `CreateFromFile` und `CreateFromUri` bleiben auch dort Stubs. |
 
 ## 3. L2: `mscms` `Wcs*`-Funktionen sind Stubs
 
@@ -58,6 +58,7 @@ Zur Einordnung: Bis zum Stable-Release 12.0 sind laut `04` §2 nur Regressionen 
 | Beleg im Log | Offen. `02` nennt keine Logzeile. Zu klären ist, ob Wine den Aufruf eines `@ stub`-Exports loggt. |
 | Windows-Referenz | Voraussichtlich nein (fehlendes Symbol); offen. |
 | Zusatz | Aufwand für Wine laut `02` §8 größer („eher nicht für Einsteiger"); als Report trotzdem sinnvoll, weil nur die Lücke gemeldet wird. Anwendungsunabhängig prüfbar (C++-Test, `02` §5 L5). Der Override `native,builtin` nutzt eine Microsoft-DLL und ist deshalb für den Report kein zulässiger Workaround (siehe `ablauf.md`). |
+| Merge Requests | Stand 2027-01-01: keiner zur Concurrent Queue gefunden (Suche nach `concrt`, `concurrent_queue`). |
 | Status | Reproduktion ausstehend |
 
 ## 5. L3: `dxcore`-Stubs, Ergänzung zu Bug 58192
@@ -70,6 +71,7 @@ Zur Einordnung: Bis zum Stable-Release 12.0 sind laut `04` §2 nur Regressionen 
 | Erwartetes Symptom in PhotoLab | PhotoLab erkennt keine GPU für die KI-Verarbeitung und bietet nur CPU; OpenCL steht nicht zur Verfügung (Behauptung von `rschr/DxO-PhotoLab-Wine`, README Zeile 162; dass dxcore die alleinige Ursache ist, ist laut `02` §4.5 nur Repo-Behauptung; nicht auf diesem System gesehen). |
 | Beleg im Log | `FIXME`-Zeile aus `dxcore.c` (Kanalname offen). Welche DXCore-Aufrufe PhotoLab oder WinML tatsächlich tätigen, ist aus `02` nicht ableitbar; dazu wäre ein Log mit eigenem Aufrufbeleg nötig (offen). |
 | Windows-Referenz | Ja, voraussichtlich: `02` §5 L3 nennt „Windows-Referenz nötig" für die Semantik der Auskünfte. Für den Kommentar an 58192 genügt zunächst das Log. |
+| Merge Requests | Stand 2027-01-01: [12199](https://gitlab.winehq.org/wine/wine/-/merge_requests/12199) (offen, Nikolay Sivov) ergänzt `IsIntegrated`. Weitere Speicher-Properties kamen im Juli 2026 dazu. Vor einem Kommentar den dann aktuellen Stand prüfen. |
 | Status | Reproduktion ausstehend |
 
 ## Später: Lücken aus vstenv
